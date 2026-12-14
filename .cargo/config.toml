@@ -1,0 +1,13 @@
+# Builds with the LLVM-flavoured Windows target and the linker that ships
+# inside Rust itself, so no Visual Studio or MinGW is needed (same setup as
+# SpaceMaster). implibs\ holds import stubs for a few system DLLs.
+[build]
+target = "x86_64-pc-windows-gnullvm"
+
+[target.x86_64-pc-windows-gnullvm]
+linker = "rust-lld"
+rustflags = ["-C", "linker-flavor=ld.lld", "-C", "link-self-contained=yes", "-L", "native=implibs"]
+
+[alias]
+# Release: icon + version info stamped in, personal paths removed, copied to Desktop\MatrixWall
+ship = "run --release --bin release"
