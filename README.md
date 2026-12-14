@@ -13,7 +13,7 @@ Get the latest version from **[Releases](https://github.com/OrionVW42/MatrixWall
 | File | What it is |
 |---|---|
 | `MatrixWall.exe` | **Standalone.** Double-click and go. Nothing gets installed. |
-| `MatrixWall-Setup.exe` | **Installer.** Installs for your Windows account only (no admin prompt), adds Start menu and Desktop shortcuts, and can be removed from Settings > Apps. Needed for the screensaver. Silent install: `MatrixWall-Setup.exe /S` |
+| `MatrixWall-Setup.exe` | **Installer.** Installs for your Windows account only (no admin prompt). You choose: Desktop and Start menu shortcuts, Start with Windows, turn the wallpaper on now, use as screensaver; then Finish. Remove it any time from Settings > Apps. Silent install with the default options: `MatrixWall-Setup.exe /S` |
 
 MatrixWall **updates itself**: when it opens (or from Help > Check for updates) it looks at this repository's Releases, downloads a newer version in the background, checks it against the published SHA-256 fingerprint, and swaps it in when you press *Restart to update*. You can turn the automatic check off in Help.
 

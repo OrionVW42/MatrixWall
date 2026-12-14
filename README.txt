@@ -6,11 +6,11 @@ for Windows 10/11. Written entirely in Rust. One small program.
 WHAT'S IN THIS FOLDER
 ---------------------
 MatrixWall.exe        Standalone: run it from anywhere, nothing to install.
-MatrixWall-Setup.exe  Installer: puts MatrixWall in your programs folder,
-                      adds Start menu + Desktop shortcuts and an entry in
-                      Settings > Apps > Installed apps (with Uninstall),
-                      then opens the settings.
-(Both are the same program; the Setup name makes it install itself.)
+MatrixWall-Setup.exe  Installer: asks first, then installs MatrixWall for
+                      your account (no admin prompt). You choose desktop and
+                      Start menu shortcuts, Start with Windows, wallpaper on
+                      now, screensaver; Finish can open MatrixWall. Remove it
+                      from Settings > Apps > Installed apps. Silent: /S
 
 HOME
 ----
