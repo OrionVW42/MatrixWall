@@ -1,8 +1,8 @@
 //! Release builder, run with `cargo ship` (alias in .cargo/config.toml).
 //! 1. builds MatrixWall.exe with the build machine's folders remapped out of it,
 //! 2. stamps the icon and the version info (Properties > Details) into
-//!    MatrixWall.exe and MatrixWall-Setup.exe (same program; the Setup name
-//!    makes it install itself),
+//!    MatrixWall.exe, builds the installer (setup/, the stamped app packed
+//!    inside) and stamps MatrixWall-Setup.exe too,
 //! 3. refuses to finish if the builder's user name or home folder is inside,
 //!    and writes dist/matrixwall-update.json (version, SHA-256, size) for the self-updater,
 //! 4. copies both + README.txt into a "MatrixWall" folder on the Desktop.
@@ -244,7 +244,18 @@ fn main() {
     let setup = dist.join("MatrixWall-Setup.exe");
     std::fs::copy(&built, &exe).unwrap_or_else(|e| fail(&format!("copy: {e}")));
     stamp(&exe, "MatrixWall");
-    std::fs::copy(&built, &setup).unwrap_or_else(|e| fail(&format!("copy: {e}")));
+    // The installer is its own small program with the stamped app packed inside.
+    let mut c = Command::new(std::env::var("CARGO").unwrap_or_else(|_| "cargo".into()));
+    c.args(["build", "--release", "--manifest-path", "setup/Cargo.toml", "--target", TARGET])
+        .current_dir(root())
+        .env("CARGO_ENCODED_RUSTFLAGS", rustflags())
+        .env("CARGO_TARGET_DIR", root().join("target").join("ship-setup"))
+        .env("MW_APP_EXE", &exe);
+    if !c.status().map(|s| s.success()).unwrap_or(false) {
+        fail("building the installer failed");
+    }
+    let built_setup = root().join("target").join("ship-setup").join(TARGET).join("release").join("MatrixWall-Setup.exe");
+    std::fs::copy(&built_setup, &setup).unwrap_or_else(|e| fail(&format!("copy: {e}")));
     stamp(&setup, "MatrixWall Setup");
     // 3. privacy
     privacy_check(&exe);

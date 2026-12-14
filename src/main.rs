@@ -5,7 +5,7 @@
 //   --window <theme>     live preview window
 //   /s  /p <hwnd>  /c    screensaver (the same exe, copied as MatrixWall.scr)
 //   --lock-policy <png> | --lock-policy-off   (run as admin by the settings)
-//   --install / --uninstall   (named "MatrixWall-Setup.exe" it installs itself)
+//   --install / --uninstall   (the setup/ crate is the real installer)
 #![windows_subsystem = "windows"]
 
 mod config;
@@ -34,16 +34,6 @@ fn main() {
     let hwnd_arg = || -> Option<isize> {
         a0.split_once(':').map(|(_, v)| v.to_string()).or_else(next).and_then(|v| v.trim().parse().ok())
     };
-    let exe_name = std::env::current_exe().ok().and_then(|p| p.file_stem().map(|s| s.to_string_lossy().to_lowercase())).unwrap_or_default();
-    // Named "...Setup.exe": install (with /S: silently, nothing opens afterwards).
-    if exe_name.contains("setup") {
-        if a0 == "/s" {
-            installer::install_quiet();
-        } else if a0.is_empty() {
-            installer::install();
-        }
-        return;
-    }
     match a0.as_str() {
         "--install" => installer::install(),
         "--updated" => {
